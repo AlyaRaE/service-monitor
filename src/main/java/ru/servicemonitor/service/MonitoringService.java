@@ -124,6 +124,7 @@ public class MonitoringService {
         check.setApp(app);
         check.setStatus(status);
         check.setReason(reason);
+        check.setErrorReason(status.equals("DOWN") ? reason : null);
         check.setResponseTimeMs(responseTime);
 
         checkRepository.save(check);

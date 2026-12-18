@@ -26,13 +26,21 @@ public class HealthCheck {
     @Column(name = "checked_at", nullable = false)
     private LocalDateTime checkedAt;
 
+    @Column(name = "error_reason")
+    private String errorReason;
+
     public HealthCheck() {
     }
 
     @PrePersist
+
     public void prePersist() {
         checkedAt = LocalDateTime.now();
     }
+
+    public String getErrorReason() { return errorReason; }
+
+    public void setErrorReason(String errorReason) { this.errorReason = errorReason; }
 
     public Long getId() {
         return id;
@@ -73,4 +81,5 @@ public class HealthCheck {
     public LocalDateTime getCheckedAt() {
         return checkedAt;
     }
+
 }

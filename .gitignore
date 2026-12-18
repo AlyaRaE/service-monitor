@@ -37,3 +37,6 @@ target/
 *.iml
 
 src/main/resources/application.properties
+
+# Резервные копии и материалы для отчёта
+backups/
